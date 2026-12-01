@@ -1510,3 +1510,169 @@ button:focus-visible, input:focus-visible {
     transition-duration: 0.01ms !important;
   }
 }
+/* Main Layout */
+
+.app-layout {
+  min-height: 100vh;
+  width: 100%;
+  overflow-x: hidden;
+}
+
+.main-content {
+  width: 100%;
+  min-width: 0;
+  margin-left: 0;
+}
+
+
+/* Sidebar - Hidden by Default */
+
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 238px;
+  height: 100vh;
+  z-index: 1000;
+
+  transform: translateX(-100%);
+  transition: transform 0.35s ease;
+
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+
+/* Sidebar Open */
+
+.sidebar.sidebar-open {
+  transform: translateX(0);
+}
+
+
+/* Background Overlay */
+
+.sidebar-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(3px);
+
+  animation: overlayFade 0.3s ease;
+}
+
+
+/* Topbar */
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+
+/* Hamburger Button */
+
+.mobile-menu {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 40px;
+  height: 40px;
+
+  background: #171c30;
+  border: 1px solid #30364d;
+  border-radius: 9px;
+
+  color: #c4b5fd;
+  cursor: pointer;
+
+  transition: all 0.25s ease;
+}
+
+.mobile-menu:hover {
+  background: #292347;
+  border-color: #9271e9;
+  transform: scale(1.05);
+}
+
+
+/* Topbar Left */
+
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+
+/* Close Button */
+
+.mobile-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin-left: auto;
+
+  background: transparent;
+  border: none;
+  color: #a9b2c8;
+
+  cursor: pointer;
+}
+
+.mobile-close:hover {
+  color: white;
+}
+
+
+/* Overlay Animation */
+
+@keyframes overlayFade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+
+/* Sidebar Animation */
+
+.sidebar.sidebar-open {
+  animation: sidebarSlide 0.35s ease;
+}
+
+@keyframes sidebarSlide {
+  from {
+    transform: translateX(-30px);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+
+/* Mobile Responsive */
+
+@media (max-width: 600px) {
+
+  .topbar-right .system-status {
+    display: none;
+  }
+
+  .sidebar {
+    width: 270px;
+    max-width: 85vw;
+  }
+
+}
